@@ -1,10 +1,9 @@
-FROM --platform=linux/amd64 ubuntu:24.04
+FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN sed -i 's/^Components: main universe/Components: main universe multiverse/' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends rar unrar jq python3 ca-certificates \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends zip unzip jq python3 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace

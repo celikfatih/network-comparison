@@ -80,7 +80,7 @@ docker compose --profile docs run --rm docs-gen
 # Re-run all 520 NS-3.45 simulations (325 broadband + 195 IIoT) + NetAnim XML traces
 docker compose --profile bench run --rm ns3-bench
 
-# Package source code, results, report, and slides into a verified RAR archive
+# Generate charts + report + slides and package everything into a verified ZIP archive
 ./scripts/package_submission.sh
 ```
 
@@ -105,7 +105,7 @@ docker exec wireless-bench-dashboard /opt/ns-3-dev/build/scratch/ns3.45-iiot-wpa
 │   └── project_meta.example.json # Metadata template for report, slides, and archive naming
 ├── docker/
 │   ├── Dockerfile.ns3            # Ubuntu 24.04 + NS-3.45 + CTTC 5G-LENA v4.1 + FastAPI + LibreOffice
-│   ├── Dockerfile.packager       # RAR/unrar packager container
+│   ├── Dockerfile.packager       # Native cross-platform ZIP/unzip packager container
 │   └── entrypoint.sh             # Auto-builds scratch C++ binaries on container startup
 ├── docker-compose.yml            # Services for dashboard, benchmarks, charts/docs, and packaging
 ├── ns3-sim/
@@ -117,7 +117,7 @@ docker exec wireless-bench-dashboard /opt/ns-3-dev/build/scratch/ns3.45-iiot-wpa
 │   ├── generate_charts.py        # 300 DPI Matplotlib chart generator (8 figures)
 │   ├── generate_report.py        # Plain black-and-white Times New Roman DOCX + PDF report generator
 │   ├── generate_presentation.py  # 15-slide 16:9 PPTX presentation generator
-│   └── package_submission.sh     # Automated RAR archive packager and integrity verifier
+│   └── package_submission.sh     # End-to-end docs generator + ZIP archive packager and verifier
 ├── dashboard/
 │   ├── app.py                    # FastAPI backend + live NS-3 runner + NetAnim XML parser
 │   └── static/                   # Web UI (Ember Studio theme, custom SVG charts, NetAnim canvas)

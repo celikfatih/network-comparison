@@ -15,7 +15,7 @@ docker compose --profile bench run --rm ns3-bench
 echo "=== [3/5] Generating 300 DPI charts, DOCX/PDF report, and PPTX presentation ==="
 docker compose --profile docs run --rm docs-gen
 
-echo "=== [4/5] Creating and verifying release RAR archive ==="
+echo "=== [4/5] Creating and verifying release ZIP archive ==="
 docker compose --profile package run --rm packager
 
 echo "=== [5/5] Starting live web dashboard (http://localhost:8050) ==="

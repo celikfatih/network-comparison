@@ -8,6 +8,7 @@ report-issues.md
 
 # Generated reports, slide decks, and release/submission archives
 deliverables/
+*.zip
 *.rar
 *.docx
 *.pptx

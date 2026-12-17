@@ -58,7 +58,6 @@ services:
       context: .
       dockerfile: docker/Dockerfile.packager
     image: wireless-bench-packager:latest
-    platform: linux/amd64
     profiles: ["package"]
     volumes:
       - .:/workspace

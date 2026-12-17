@@ -1,5 +1,6 @@
 {
   "project_code": "NET-BENCH",
+  "language": "en",
   "archive_prefix": "WirelessBench",
   "archive_slug": "NS3_Performance_Suite",
   "course_or_group": "Computer Networks Performance Analysis",

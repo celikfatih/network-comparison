@@ -263,12 +263,17 @@ def parse_netanim(filename: str):
     }
 
 
+def _first_match(directory: Path, pattern: str) -> Path | None:
+    matches = sorted(directory.glob(pattern))
+    return matches[0] if matches else None
+
+
 @app.get("/api/download/{kind}")
 def download_file(kind: str):
     mapping = {
-        "report-pdf": WORKSPACE / "deliverables" / "report" / "Wireless_Networks_Performance_Report.pdf",
-        "report-docx": WORKSPACE / "deliverables" / "report" / "Wireless_Networks_Performance_Report.docx",
-        "pptx": WORKSPACE / "deliverables" / "presentation" / "Wireless_Networks_Performance_Presentation.pptx",
+        "report-pdf": _first_match(WORKSPACE / "deliverables" / "report", "*.pdf"),
+        "report-docx": _first_match(WORKSPACE / "deliverables" / "report", "*.docx"),
+        "pptx": _first_match(WORKSPACE / "deliverables" / "presentation", "*.pptx"),
         "csv-broadband": WORKSPACE / "results" / "data" / "broadband_results.csv",
         "csv-iiot": WORKSPACE / "results" / "data" / "iiot_results.csv",
         "summary-json": WORKSPACE / "results" / "data" / "summary.json",
