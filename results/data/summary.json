@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16 21:02:58",
+  "generatedAt": "2026-12-17 18:50:20",
   "broadbandRows": 65,
   "iiotRows": 39,
   "seeds": [
@@ -9,5 +9,5 @@
     4,
     5
   ],
-  "elapsedSec": 327.91
+  "elapsedSec": 276.29
 }

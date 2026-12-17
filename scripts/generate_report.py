@@ -307,9 +307,10 @@ def main():
     p_meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_meta.paragraph_format.space_before = Pt(54)
     p_meta.paragraph_format.line_spacing = 1.35
+    repo_line = f"\nRepository: {meta['repository_url']}" if meta.get("repository_url") else ""
     r_meta = p_meta.add_run(
         f"Advisor: {meta['advisor']} ({meta['advisor_email']})\n"
-        "Simulation Environment: Docker, NS-3.45, and CTTC 5G-LENA v4.1\n"
+        f"Simulation Environment: Docker, NS-3.45, and CTTC 5G-LENA v4.1{repo_line}\n"
         f"Date: {meta['date']}"
     )
     force_run_font(r_meta, size_pt=12.0, bold=False)

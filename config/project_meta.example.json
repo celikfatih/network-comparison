@@ -9,6 +9,7 @@
   "advisor_email": "advisor@example.edu",
   "project_title": "Multi-Layer Performance Analysis of Wireless Network Technologies Using NS-3.45: Broadband Access (Wi-Fi 5/6/7, 4G LTE, 5G NR) and Industrial IoT (Zigbee PRO, 6LoWPAN, WirelessHART)",
   "short_title": "NS-3.45 Wireless Network Performance Analysis",
+  "repository_url": "https://github.com/username/wireless-network-comparison",
   "date": "December 2026",
   "authors": [
     {

@@ -265,6 +265,9 @@ async function loadMeta() {
     const meta = await res.json();
     const sum = meta.summary || {};
     const seeds = Array.isArray(sum.seeds) ? sum.seeds.join(", ") : "1–5";
+    const repoHtml = meta.repository_url
+      ? `<div><strong>Repository:</strong> <a href="${meta.repository_url}" target="_blank" rel="noopener noreferrer">${meta.repository_url}</a></div>`
+      : "";
     document.getElementById("projectMetaBox").innerHTML = `
       <div><strong>Project:</strong> ${meta.project_name}</div>
       <div><strong>Engine:</strong> ${meta.simulator}</div>
@@ -273,6 +276,7 @@ async function loadMeta() {
       <div><strong>Aggregated Rows:</strong> ${sum.broadbandRows || 0} Broadband • ${sum.iiotRows || 0} IIoT</div>
       <div><strong>Last Generated:</strong> ${sum.generatedAt || "—"}</div>
       <div><strong>License:</strong> ${meta.license || "MIT"}</div>
+      ${repoHtml}
     `;
   } catch (e) {
     console.warn("Could not load metadata:", e);

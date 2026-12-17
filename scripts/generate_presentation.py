@@ -126,11 +126,12 @@ def main():
     )
     p2 = tf.add_paragraph()
     p2.space_before = Pt(36)
+    repo_line = f"\nRepository: {meta['repository_url']}" if meta.get("repository_url") else ""
     add_run_text(
         p2,
         f"Author: {authors_txt}\n"
         f"Advisor: {meta['advisor']}\n"
-        f"Platform: Docker + NS-3.45 + CTTC 5G-LENA v4.1  |  Date: {meta['date']}",
+        f"Platform: Docker + NS-3.45 + CTTC 5G-LENA v4.1  |  Date: {meta['date']}{repo_line}",
         size=15,
         bold=False,
         color=RGBColor(214, 211, 209),
@@ -237,6 +238,11 @@ def main():
         bold=False,
         color=RGBColor(214, 211, 209),
     )
+    if meta.get("repository_url"):
+        p3 = tf15.add_paragraph()
+        p3.alignment = PP_ALIGN.CENTER
+        p3.space_before = Pt(28)
+        add_run_text(p3, f"Source Code & Docker Suite: {meta['repository_url']}", size=14, bold=True, color=ACCENT)
 
     pptx_path = PRES_DIR / "Wireless_Networks_Performance_Presentation.pptx"
     prs.save(str(pptx_path))

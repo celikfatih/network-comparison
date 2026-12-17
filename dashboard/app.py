@@ -74,11 +74,19 @@ def health():
 def get_meta():
     summary_path = WORKSPACE / "results" / "data" / "summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
+    repo_url = ""
+    for candidate in (WORKSPACE / "config" / "project_meta.json", WORKSPACE / "config" / "project_meta.example.json"):
+        if candidate.exists():
+            data = json.loads(candidate.read_text(encoding="utf-8"))
+            if data.get("repository_url"):
+                repo_url = data["repository_url"]
+                break
     return {
         "project_name": "Wireless Network Performance Comparison Suite",
         "simulator": "NS-3.45 + CTTC 5G-LENA v4.1 (Dockerized)",
         "standards_count": 8,
         "license": "MIT",
+        "repository_url": repo_url,
         "summary": summary,
     }
 
