@@ -1,0 +1,65 @@
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ns3
+    image: wireless-bench-ns3:3.45
+    container_name: wireless-bench-dashboard
+    ports:
+      - "8050:8050"
+    volumes:
+      - .:/workspace
+    environment:
+      - NS3_DIR=/opt/ns-3-dev
+      - PYTHONUNBUFFERED=1
+    command: ["uvicorn", "dashboard.app:app", "--host", "0.0.0.0", "--port", "8050"]
+
+  ns3-bench:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ns3
+    image: wireless-bench-ns3:3.45
+    profiles: ["bench"]
+    volumes:
+      - .:/workspace
+    environment:
+      - NS3_DIR=/opt/ns-3-dev
+      - PYTHONUNBUFFERED=1
+    command: ["python3", "scripts/run_benchmarks.py"]
+
+  charts-gen:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ns3
+    image: wireless-bench-ns3:3.45
+    profiles: ["charts"]
+    volumes:
+      - .:/workspace
+    environment:
+      - NS3_DIR=/opt/ns-3-dev
+      - PYTHONUNBUFFERED=1
+    command: ["python3", "scripts/generate_charts.py"]
+
+  docs-gen:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ns3
+    image: wireless-bench-ns3:3.45
+    profiles: ["docs"]
+    volumes:
+      - .:/workspace
+    environment:
+      - NS3_DIR=/opt/ns-3-dev
+      - PYTHONUNBUFFERED=1
+    command: ["bash", "-lc", "python3 scripts/generate_charts.py && python3 scripts/generate_report.py && python3 scripts/generate_presentation.py"]
+
+  packager:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.packager
+    image: wireless-bench-packager:latest
+    platform: linux/amd64
+    profiles: ["package"]
+    volumes:
+      - .:/workspace
+    command: ["bash", "scripts/package_submission.sh", "--inside-docker"]

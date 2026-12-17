@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireless Network Performance Comparison — NS-3.45 + 5G-LENA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR NAVIGATION (256px — Ember Studio) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M5.6 18.4a9 9 0 0 1 0-12.8" />
+            <path d="M18.4 5.6a9 9 0 0 1 0 12.8" />
+            <path d="M8.5 15.5a5 5 0 0 1 0-7" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="overline" id="projectBadge">NS-3.45 • 5G-LENA</span>
+          <strong class="workspace-name">Wireless Lab</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <button type="button" class="section-toggle" data-collapse="nav-lab" aria-expanded="true">
+          <span class="overline">Simulation &amp; Analysis</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <nav class="sidebar-nav" id="nav-lab">
+          <button type="button" class="nav-item active" data-tab="live">
+            <span class="nav-dot"></span>
+            <span>Live NS-3 Laboratory</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="topology">
+            <span class="nav-dot"></span>
+            <span>Topology &amp; NetAnim Player</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="results">
+            <span class="nav-dot"></span>
+            <span>Benchmark Charts &amp; Data</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="methodology">
+            <span class="nav-dot"></span>
+            <span>Methodology &amp; Exports</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <button type="button" class="section-toggle" data-collapse="nav-files" aria-expanded="true">
+          <span class="overline">Quick Exports</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="sidebar-links" id="nav-files">
+          <a class="sidebar-link" href="/api/download/report-pdf" target="_blank">Technical Report (PDF)</a>
+          <a class="sidebar-link" href="/api/download/report-docx" target="_blank">Technical Report (DOCX)</a>
+          <a class="sidebar-link" href="/api/download/pptx" target="_blank">Presentation Deck (PPTX)</a>
+          <a class="sidebar-link" href="/api/download/csv-broadband" target="_blank">Broadband Results (CSV)</a>
+          <a class="sidebar-link" href="/api/download/csv-iiot" target="_blank">Industrial IoT Results (CSV)</a>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="engine-indicator">
+          <span class="status-dot" id="engineDot"></span>
+          <span id="engineStatus">NS-3.45 + 5G-LENA Ready</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm theme-btn" id="themeToggleBtn">Dark Mode</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <button type="button" class="btn btn-ghost btn-sm mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+            <div>
+              <span class="overline" id="topbarOverline">Live Simulation Environment</span>
+              <h1 class="page-title" id="topbarTitle">Live NS-3 Laboratory</h1>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <span class="chip chip-accent" id="seedChip">NS-3.45 • Docker</span>
+            <a class="btn btn-secondary btn-sm" href="/api/download/report-pdf" target="_blank">Report PDF</a>
+            <a class="btn btn-secondary btn-sm" href="/api/download/pptx" target="_blank">Slides PPTX</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- TAB 1: LIVE NS-3 LABORATORY -->
+        <section id="tab-live" class="tab-panel active">
+          <div class="lab-grid">
+            <!-- LEFT: CONTROLS CARD -->
+            <div class="card card-accent-left">
+              <div class="card-head">
+                <div>
+                  <span class="overline">Simulation Configuration</span>
+                  <h2>Scenario Parameters</h2>
+                </div>
+              </div>
+              <p class="body-muted">Run compiled C++ NS-3.45 simulation binaries inside Docker in real time. Comparisons execute within equivalent service classes.</p>
+
+              <div class="form-group">
+                <label class="field-label">Wireless Service Class</label>
+                <div class="chip-group" id="familySelector">
+                  <button type="button" class="chip chip-selectable active" data-family="broadband">Broadband Access (eMBB / WLAN)</button>
+                  <button type="button" class="chip chip-selectable" data-family="iiot">Industrial IoT &amp; Sensor (WPAN)</button>
+                </div>
+              </div>
+
+              <!-- BROADBAND CONTROLS -->
+              <div id="broadbandControls">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="field-label" for="bbTech">Wireless Standard</label>
+                    <select id="bbTech" class="input-field">
+                      <option value="wifi5">Wi-Fi 5 (IEEE 802.11ac)</option>
+                      <option value="wifi6" selected>Wi-Fi 6 (IEEE 802.11ax)</option>
+                      <option value="wifi7">Wi-Fi 7 (IEEE 802.11be)</option>
+                      <option value="lte">4G LTE (EPC + PF + UMi/ETU)</option>
+                      <option value="nr5g">5G NR (3GPP 5G-LENA FR1 n78)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label" for="bbBw">Channel Bandwidth</label>
+                    <select id="bbBw" class="input-field">
+                      <option value="20" selected>20 MHz (Equal Spectrum Mode)</option>
+                      <option value="40">40 MHz (LTE 20+20 FDD Max)</option>
+                      <option value="80">80 MHz (Wi-Fi 5/6/7)</option>
+                      <option value="100">100 MHz (5G NR FR1 TDD)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <div class="range-head">
+                      <label class="field-label" for="bbNodes">Clients / UEs</label>
+                      <span class="range-value" id="bbNodesVal">8</span>
+                    </div>
+                    <input type="range" id="bbNodes" min="2" max="24" step="2" value="8" />
+                  </div>
+                  <div class="form-group">
+                    <div class="range-head">
+                      <label class="field-label" for="bbDist">Distance (m)</label>
+                      <span class="range-value" id="bbDistVal">25 m</span>
+                    </div>
+                    <input type="range" id="bbDist" min="5" max="100" step="5" value="25" />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <div class="range-head">
+                      <label class="field-label" for="bbLoad">Offered Load (Mbps)</label>
+                      <span class="range-value" id="bbLoadVal">80 Mbps</span>
+                    </div>
+                    <input type="range" id="bbLoad" min="10" max="500" step="10" value="80" />
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label" for="bbProto">Transport Protocol</label>
+                    <select id="bbProto" class="input-field">
+                      <option value="udp" selected>UDP (CBR Saturation Analysis)</option>
+                      <option value="tcp">TCP NewReno</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- IIOT CONTROLS -->
+              <div id="iiotControls" class="hidden">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="field-label" for="iiotTech">Protocol (Shared 802.15.4 PHY)</label>
+                    <select id="iiotTech" class="input-field">
+                      <option value="zigbee">Zigbee PRO (CSMA/CA + NWK)</option>
+                      <option value="sixlowpan">6LoWPAN (CSMA/CA + IPv6/UDP)</option>
+                      <option value="wirelesshart" selected>WirelessHART (10 ms TDMA + FHSS)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label" for="iiotIntf">2.4 GHz Wi-Fi Interference (Ch. 1 / 802.15.4 Ch. 11–14)</label>
+                    <select id="iiotIntf" class="input-field">
+                      <option value="-999" selected>None (Clean Channel)</option>
+                      <option value="-82">Low Interference (-82 dBm)</option>
+                      <option value="-77">Moderate Interference (-77 dBm)</option>
+                      <option value="-72">Strong Interference (-72 dBm)</option>
+                      <option value="-67">Severe Interference (-67 dBm)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <div class="range-head">
+                      <label class="field-label" for="iiotNodes">Sensor Nodes</label>
+                      <span class="range-value" id="iiotNodesVal">15</span>
+                    </div>
+                    <input type="range" id="iiotNodes" min="5" max="35" step="5" value="15" />
+                  </div>
+                  <div class="form-group">
+                    <div class="range-head">
+                      <label class="field-label" for="iiotRate">Packet Rate (pkt/s/node)</label>
+                      <span class="range-value" id="iiotRateVal">2.0 pkt/s</span>
+                    </div>
+                    <input type="range" id="iiotRate" min="0.5" max="10" step="0.5" value="2.0" />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <div class="range-head">
+                      <label class="field-label" for="iiotDist">Deployment Radius (m)</label>
+                      <span class="range-value" id="iiotDistVal">25 m</span>
+                    </div>
+                    <input type="range" id="iiotDist" min="10" max="60" step="5" value="25" />
+                  </div>
+                  <div class="form-group">
+                    <div class="range-head">
+                      <label class="field-label" for="iiotPayload">Payload Size (Bytes)</label>
+                      <span class="range-value" id="iiotPayloadVal">40 B</span>
+                    </div>
+                    <input type="range" id="iiotPayload" min="16" max="64" step="8" value="40" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- SINGLE TERRACOTTA PRIMARY CTA + SECONDARY BUTTON -->
+              <div class="action-row">
+                <button type="button" class="btn btn-primary btn-md" id="runSingleBtn">Run Selected Standard</button>
+                <button type="button" class="btn btn-secondary btn-md" id="runCompareBtn">Compare All in Class</button>
+              </div>
+
+              <div id="simProgressBox" class="progress-panel hidden">
+                <div class="progress-meta">
+                  <span id="simStatusText">Running NS-3.45 simulation...</span>
+                  <span class="code-inline" id="simTimerText">0.0 s</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill indeterminate" id="simProgressBar"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: LIVE RESULTS & CHART CARD -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <span class="overline" id="liveResultOverline">Measurement Summary</span>
+                  <h2 id="liveResultTitle">Live Performance Indicators</h2>
+                </div>
+                <div class="inline-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">Clear History</button>
+                </div>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <span class="kpi-label" id="kpiThroughputLabel">Throughput</span>
+                  <strong class="kpi-value" id="kpiThroughput">—</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Mean Delay</span>
+                  <strong class="kpi-value" id="kpiDelay">—</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Jitter (RFC 3393)</span>
+                  <strong class="kpi-value" id="kpiJitter">—</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Packet Delivery (PDR)</span>
+                  <strong class="kpi-value" id="kpiPdr">—</strong>
+                  <div class="progress-track kpi-bar"><div class="progress-fill" id="kpiPdrBar" style="width:0%"></div></div>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label" id="kpiSecondaryLabel">Jain's Fairness</span>
+                  <strong class="kpi-value" id="kpiSecondary">—</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Energy Efficiency</span>
+                  <strong class="kpi-value" id="kpiEnergy">—</strong>
+                </div>
+              </div>
+
+              <!-- CHART MODE TABS (UNDERLINE STYLE) -->
+              <div class="subtabs" id="chartModeTabs">
+                <button type="button" class="subtab active" data-mode="compare">Live Chart Comparison</button>
+                <button type="button" class="subtab" data-mode="profile">Single-Standard Profile</button>
+              </div>
+
+              <!-- ZERO-DEPENDENCY SVG CHART CONTAINER -->
+              <div class="chart-stage" id="liveChartStage">
+                <div class="empty-chart" id="emptyChartState">
+                  <p>No live simulation has been executed yet. Select a wireless standard on the left and click <strong>Run Selected Standard</strong> or <strong>Compare All in Class</strong>.</p>
+                </div>
+              </div>
+
+              <!-- LIVE RUN SUMMARY TABLE -->
+              <div class="mini-table-wrap hidden" id="liveRunTableWrap">
+                <table class="data-table" id="liveRunTable">
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <details class="console-details">
+                <summary>NS-3.45 Command &amp; Raw JSON Output</summary>
+                <pre class="code-block" id="ns3Console">No simulation runs recorded yet.</pre>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: TOPOLOGY & NETANIM PLAYER -->
+        <section id="tab-topology" class="tab-panel">
+          <div class="card">
+            <div class="card-head wrap-head">
+              <div>
+                <span class="overline">NS-3 AnimationInterface XML</span>
+                <h2>Topology &amp; Packet Flow Player</h2>
+                <p class="body-muted">Inspect both wired EPC and wireless (<code class="code-inline">Wi-Fi 6</code>, <code class="code-inline">Zigbee PRO</code>, <code class="code-inline">WirelessHART</code>) packet transmissions along the simulation timeline.</p>
+              </div>
+              <div class="topo-toolbar">
+                <select id="animFileSelect" class="input-field input-sm"></select>
+                <select id="animSpeedSelect" class="input-field input-sm" style="width:auto;">
+                  <option value="0.25">0.25x</option>
+                  <option value="0.5" selected>0.5x</option>
+                  <option value="1">1.0x</option>
+                  <option value="2">2.0x</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" id="animPlayBtn">Play</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="animResetBtn">Reset</button>
+                <a class="btn btn-secondary btn-sm" id="animDownloadLink" href="#" target="_blank">Download XML</a>
+              </div>
+            </div>
+
+            <div class="topo-telemetry">
+              <div class="telemetry-item"><span class="caption">Simulation Time</span><strong id="animTimeLabel">0.000 s</strong></div>
+              <div class="telemetry-item"><span class="caption">Nodes</span><strong id="animNodesLabel">0</strong></div>
+              <div class="telemetry-item"><span class="caption">Captured Packet Events</span><strong id="animPacketsLabel">0</strong></div>
+              <div class="telemetry-item scrubber-wrap">
+                <span class="caption">Timeline Scrubber</span>
+                <input type="range" id="animScrubber" min="0" max="1000" value="0" />
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="topoCanvas" width="1120" height="500"></canvas>
+            </div>
+            <div class="topo-legend">
+              <span><i class="legend-dot dot-coord"></i> Central Node (AP / gNB / Coordinator)</span>
+              <span><i class="legend-dot dot-node"></i> Client / UE / Sensor Node</span>
+              <span><i class="legend-dot dot-pkt"></i> Active Packet Transmission</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: FULL PARAMETRIC RESULTS & 8 CHARTS -->
+        <section id="tab-results" class="tab-panel">
+          <div class="card">
+            <div class="card-head wrap-head">
+              <div>
+                <span class="overline">Multi-Seed (Seed 1–5) Averages</span>
+                <h2>Parametric Benchmark Charts (300 DPI)</h2>
+                <p class="body-muted">Aggregated results from 520 Dockerized NS-3.45 and CTTC 5G-LENA simulation runs across 5 random seeds.</p>
+              </div>
+              <div class="chip-group" id="galleryFilter">
+                <button type="button" class="chip chip-selectable active" data-filter="all">All (8)</button>
+                <button type="button" class="chip chip-selectable" data-filter="broadband">Broadband Access (4)</button>
+                <button type="button" class="chip chip-selectable" data-filter="iiot">Industrial IoT (3)</button>
+                <button type="button" class="chip chip-selectable" data-filter="synthesis">Synthesis (1)</button>
+              </div>
+            </div>
+            <div class="gallery-grid" id="chartsGallery"></div>
+          </div>
+
+          <div class="card section-gap">
+            <div class="card-head wrap-head">
+              <div>
+                <span class="overline">Raw Benchmark Datasets</span>
+                <h2>CSV Performance Table</h2>
+              </div>
+              <select id="tableFamilySelect" class="input-field input-sm" style="width:auto; min-width:300px;">
+                <option value="broadband">Broadband Access Networks (broadband_results.csv)</option>
+                <option value="iiot">Industrial IoT &amp; Sensor Networks (iiot_results.csv)</option>
+              </select>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="resultsTable">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: METHODOLOGY & EXPORTS -->
+        <section id="tab-methodology" class="tab-panel">
+          <div class="lab-grid">
+            <div class="card">
+              <span class="overline">Evaluation Framework</span>
+              <h2>Two-Tier Service-Class Methodology</h2>
+              <p class="body-muted">To evaluate wireless standards spanning orders of magnitude in PHY capacity objectively, experiments are partitioned into equivalent service classes:</p>
+
+              <div class="method-block stripe-broadband">
+                <h3>1. Broadband Access Networks (eMBB / WLAN)</h3>
+                <p><code class="code-inline">Wi-Fi 5 (802.11ac)</code>, <code class="code-inline">Wi-Fi 6 (802.11ax)</code>, <code class="code-inline">Wi-Fi 7 (802.11be)</code>, <code class="code-inline">4G LTE</code>, and <code class="code-inline">5G NR (5G-LENA)</code>. Evaluated under equal 20 MHz total RF spectrum allocation (LTE 10+10 MHz FDD = 50 RB) and natural carrier bandwidths (Wi-Fi 80 MHz, 5G NR 100 MHz TDD, LTE 20+20 MHz FDD) up to 500 Mbps saturation.</p>
+              </div>
+
+              <div class="method-block stripe-iiot">
+                <h3>2. Industrial IoT &amp; Sensor Networks (WPAN / IIoT)</h3>
+                <p><code class="code-inline">Zigbee PRO</code>, <code class="code-inline">6LoWPAN (IPv6)</code>, and <code class="code-inline">WirelessHART (10 ms TDMA + 16-Ch FHSS)</code>. All three operate over the identical official NS-3 <code class="code-inline">LrWpanPhy</code> (IEEE 802.15.4, 2.4 GHz, 250 kbps) to isolate asynchronous CSMA/CA contention from deterministic TDMA+FHSS scheduling.</p>
+              </div>
+
+              <div class="method-block stripe-synth">
+                <h3>3. Cross-Class Dimensionless Synthesis</h3>
+                <p>All 8 standards are mapped at their nominal operating points in the <strong>Spectral Efficiency (bps/Hz)</strong> vs. <strong>Radio Energy per Bit (µJ/bit)</strong> log-log design space.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="overline">Suite Metadata &amp; Datasets</span>
+              <h2>Simulation Environment &amp; Exports</h2>
+              <div id="projectMetaBox" class="meta-card"></div>
+
+              <div class="deliverable-grid">
+                <a class="btn btn-primary btn-md" href="/api/download/report-pdf" target="_blank">Technical Report (PDF)</a>
+                <a class="btn btn-secondary btn-md" href="/api/download/report-docx" target="_blank">Report (DOCX)</a>
+                <a class="btn btn-secondary btn-md" href="/api/download/pptx" target="_blank">Slides (PPTX)</a>
+                <a class="btn btn-secondary btn-md" href="/api/download/csv-broadband" target="_blank">Broadband CSV</a>
+                <a class="btn btn-secondary btn-md" href="/api/download/csv-iiot" target="_blank">Industrial IoT CSV</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR 300 DPI CHARTS -->
+  <div class="modal-backdrop hidden" id="chartModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modalCaption">Chart Preview</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="modalCloseBtn">Close ✕</button>
+      </div>
+      <img id="modalImg" src="" alt="Enlarged benchmark chart" />
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

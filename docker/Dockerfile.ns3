@@ -1,0 +1,66 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Europe/Istanbul \
+    NS3_DIR=/opt/ns-3-dev \
+    VENV_DIR=/opt/venv
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    ninja-build \
+    git \
+    ca-certificates \
+    curl \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev \
+    pkg-config \
+    sqlite3 \
+    libsqlite3-dev \
+    libxml2-dev \
+    gsl-bin \
+    libgsl-dev \
+    libboost-all-dev \
+    libreoffice-writer \
+    libreoffice-impress \
+    fonts-dejavu \
+    fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv ${VENV_DIR} \
+    && ${VENV_DIR}/bin/pip install --no-cache-dir --upgrade pip \
+    && ${VENV_DIR}/bin/pip install --no-cache-dir \
+        fastapi \
+        uvicorn \
+        numpy \
+        pandas \
+        matplotlib \
+        seaborn \
+        python-docx \
+        python-pptx \
+        pydantic \
+        pillow
+
+ENV PATH="${VENV_DIR}/bin:${PATH}"
+
+# Clone NS-3.45 and CTTC 5G-LENA v4.1.y (compatible with ns-3.45)
+RUN git clone --branch ns-3.45 --depth 1 https://gitlab.com/nsnam/ns-3-dev.git ${NS3_DIR} \
+    && git clone --branch 5g-lena-v4.1.y --depth 1 https://gitlab.com/cttc-lena/nr.git ${NS3_DIR}/contrib/nr
+
+# Configure and build only the required modules for faster, reproducible builds
+RUN cmake -S ${NS3_DIR} -B ${NS3_DIR}/build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DNS3_ENABLE_EXAMPLES=OFF \
+    -DNS3_ENABLE_TESTS=OFF \
+    -DNS3_ENABLED_MODULES="core;network;internet;internet-apps;mobility;propagation;spectrum;antenna;energy;applications;flow-monitor;point-to-point;csma;buildings;wifi;lte;nr;lr-wpan;zigbee;sixlowpan;netanim;traffic-control;bridge;config-store;stats;virtual-net-device" \
+    && cmake --build ${NS3_DIR}/build -j "$(nproc)"
+
+WORKDIR /workspace
+
+COPY docker/entrypoint.sh /usr/local/bin/ns3-entrypoint.sh
+RUN chmod +x /usr/local/bin/ns3-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/ns3-entrypoint.sh"]
+CMD ["uvicorn", "dashboard.app:app", "--host", "0.0.0.0", "--port", "8050"]

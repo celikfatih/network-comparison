@@ -1,0 +1,38 @@
+# ==============================================================================
+# Local Personal Metadata & Course Artifacts (Excluded from GitHub)
+# ==============================================================================
+config/project_meta.json
+*.pdf
+*_raporu_*.md
+report-issues.md
+
+# Generated reports, slide decks, and release/submission archives
+deliverables/
+*.rar
+*.docx
+*.pptx
+
+# Generated binary charts and NetAnim XML traces (regenerated via Docker; keep .gitkeep)
+results/charts/*
+!results/charts/.gitkeep
+results/netanim/*
+!results/netanim/.gitkeep
+
+# ==============================================================================
+# OS, Python, and Tooling Artifacts
+# ==============================================================================
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+*.log
+*.tmp
+.vscode/
+.idea/

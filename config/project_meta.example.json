@@ -1,0 +1,21 @@
+{
+  "project_code": "NET-BENCH",
+  "archive_prefix": "WirelessBench",
+  "archive_slug": "NS3_Performance_Suite",
+  "course_or_group": "Computer Networks Performance Analysis",
+  "organization": "Example University",
+  "department": "Department of Computer Engineering",
+  "advisor": "Advisor Name",
+  "advisor_email": "advisor@example.edu",
+  "project_title": "Multi-Layer Performance Analysis of Wireless Network Technologies Using NS-3.45: Broadband Access (Wi-Fi 5/6/7, 4G LTE, 5G NR) and Industrial IoT (Zigbee PRO, 6LoWPAN, WirelessHART)",
+  "short_title": "NS-3.45 Wireless Network Performance Analysis",
+  "date": "December 2026",
+  "authors": [
+    {
+      "id": "AUTHOR-001",
+      "full_name": "Full Name",
+      "email": "author@example.edu"
+    }
+  ],
+  "notes": "Copy this template to config/project_meta.json and fill in your metadata before generating reports, slides, or release archives."
+}

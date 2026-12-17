@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-16 21:02:58",
+  "broadbandRows": 65,
+  "iiotRows": 39,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "elapsedSec": 327.91
+}
